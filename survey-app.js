@@ -88,7 +88,7 @@
       <div class="helper-bar">
         <div class="helper-text">
           <span class="tip-dot">💡</span>
-          <span>각 문항의 <strong>[2026 우리 학교 추진 내용 보기]</strong>에 마우스를 올리거나 손가락으로 누르면 올해 진행된 행사·가정통신문 내역을 볼 수 있습니다.</span>
+          <span>각 문항의 <strong>[2026 우리 학교 추진 내용 보기]</strong>를 클릭(터치)하면 올해 진행된 행사·가정통신문 내역을 볼 수 있습니다.</span>
         </div>
         <button type="button" class="btn-toggle-all" id="toggleAllEvidenceBtn" data-expanded="false">
           모든 추진 내용 한 번에 펼치기 ▾
@@ -229,40 +229,19 @@
     const submitBtn = document.getElementById('submitBtn');
     const doneCard = document.getElementById('doneCard');
 
-    // A. 마우스 오버(PC) + 손가락 터치/클릭(모바일/PC 고정) 툴팁
-    const supportsHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    // A. 클릭(터치) 전용 툴팁 토글 (마우스 호버 자동 열림 제거)
     const wraps = Array.from(document.querySelectorAll('[data-evidence-wrap]'));
 
     wraps.forEach(function (wrap) {
       const btn = wrap.querySelector('.evidence-trigger');
-      let hoverTimer = null;
 
-      // 클릭/터치 시 열림 고정 토글
+      // 클릭/터치 시에만 열기·닫기 토글
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         const isOpen = wrap.classList.toggle('open');
         wrap.classList.remove('hover-open');
         btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       });
-
-      // PC 마우스 호버 시 자동 미리보기 펼침
-      if (supportsHover) {
-        wrap.addEventListener('mouseenter', function () {
-          clearTimeout(hoverTimer);
-          if (!wrap.classList.contains('open')) {
-            wrap.classList.add('hover-open');
-            btn.setAttribute('aria-expanded', 'true');
-          }
-        });
-        wrap.addEventListener('mouseleave', function () {
-          hoverTimer = setTimeout(function () {
-            wrap.classList.remove('hover-open');
-            if (!wrap.classList.contains('open')) {
-              btn.setAttribute('aria-expanded', 'false');
-            }
-          }, 160);
-        });
-      }
     });
 
     // B. 전체 추진 내용 펼치기 / 접기
